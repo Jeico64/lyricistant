@@ -89,7 +89,7 @@ export const start = async () => {
     userAgent: navigator.userAgent,
   });
   
-const persistentStorageGranted =
+  const persistentStorageGranted =
     typeof navigator.storage?.persisted === 'function'
       ? await navigator.storage.persisted().catch(() => false)
       : false;
