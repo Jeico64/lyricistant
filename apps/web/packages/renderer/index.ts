@@ -81,6 +81,7 @@ expose(
 
 export const start = async () => {
   window.logger = await platform.getLogger();
+
   window.logger.info('Platform information', {
     appPlatform: 'Web',
     version:
@@ -88,5 +89,14 @@ export const start = async () => {
     userAgent: navigator.userAgent,
   });
 
-  await platform.start();
+  const persistentStorageGranted =
+    typeof navigator.storage?.persisted === 'function'
+      ? await navigator.storage.persisted().catch(() => false)
+      : false;
+
+  window.logger.info('Persistent storage status', {
+    granted: persistentStorageGranted,
+  });
+
+  await platform.start(persistentStorageGranted);
 };

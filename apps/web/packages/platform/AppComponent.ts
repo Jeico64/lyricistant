@@ -5,10 +5,8 @@ import {
 import { DOMBuffers } from '@lyricistant/core-dom-platform/platform/DOMBuffers';
 import { DOMSystemThemeProvider } from '@lyricistant/core-dom-platform/platform/DOMSystemThemeProvider';
 import { DOMTimes } from '@lyricistant/core-dom-platform/platform/DOMTimes';
-import {
-  formatTitle,
-  provideUiConfig,
-} from '@lyricistant/core-dom-platform/platform/UiConfigProvider';
+import { formatTitle } from '@lyricistant/core-dom-platform/platform/UiConfigProvider';
+import { provideWebUiConfig } from './WebUiConfigProvider';
 import { UnloadManager } from '@lyricistant/core-dom-platform/platform/UnloadManager';
 import { WebAppData } from '@web-platform/implementations/WebAppData';
 import { WebFiles } from '@web-platform/implementations/WebFiles';
@@ -45,7 +43,7 @@ const createComponent = (): DIContainer => {
       appData: () => component.get<WebAppData>(),
       systemThemeProvider: () => component.get<DOMSystemThemeProvider>(),
       recentFiles: () => component.get<WebRecentFiles>(),
-      uiConfigProvider: () => provideUiConfig,
+      uiConfigProvider: () => provideWebUiConfig,
       times: () => component.get<DOMTimes>(),
     },
     component,

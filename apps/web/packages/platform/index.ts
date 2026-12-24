@@ -6,6 +6,7 @@ import { renderer } from '@web-platform/renderer';
 import { expose, proxy } from 'comlink';
 import { appComponent } from './AppComponent';
 import { WebRendererDelegate } from './RendererDelegate';
+import { setPersistentStorageGranted } from './WebUiConfigProvider';
 
 self.onerror = (error) => {
   const availableLogger = appComponent?.get<Logger>() ?? console;
@@ -23,8 +24,10 @@ self.onunhandledrejection = (error) => {
   self.onerror(error.reason);
 };
 
-const start = () => {
+const start = (persistentStorageGranted: boolean) => {
   try {
+    setPersistentStorageGranted(persistentStorageGranted);
+
     appComponent
       .get<Managers>()
       .forEach((manager: Manager) => manager.register());
