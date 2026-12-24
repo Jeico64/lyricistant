@@ -89,9 +89,9 @@ export const start = async () => {
     userAgent: navigator.userAgent,
   });
 
-  const persistentStorageGranted =
-    typeof navigator.storage?.persist === 'function'
-      ? await navigator.storage.persist().catch(() => false)
+    const persistentStorageGranted =
+    typeof navigator.storage?.persisted === 'function'
+      ? await navigator.storage.persisted().catch(() => false)
       : false;
 
   window.logger.info('Persistent storage status', {
