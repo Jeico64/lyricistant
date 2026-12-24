@@ -31,7 +31,6 @@ const createWebpackConfig = async (mode: Mode) => {
   } else {
     webpackMode = mode;
   }
-  
   return merge<Configuration>(
     {
       mode: webpackMode,
