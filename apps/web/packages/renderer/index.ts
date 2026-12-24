@@ -88,8 +88,8 @@ export const start = async () => {
       (await import('@lyricistant/renderer/globals')).APP_VERSION ?? 'Error',
     userAgent: navigator.userAgent,
   });
-
-      const persistentStorageGranted =
+  
+const persistentStorageGranted =
     typeof navigator.storage?.persisted === 'function'
       ? await navigator.storage.persisted().catch(() => false)
       : false;
