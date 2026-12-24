@@ -13,7 +13,6 @@ jobs:
   uiTest:
     name: 'UI Tests'
     runs-on: 'ubuntu-26.04'
-    
     steps:
       - name: 'Mask any potential PII'
         env:
@@ -39,7 +38,6 @@ jobs:
         run: 'npm install -g gulp@5'
       - name: 'Install Node modules'
         run: 'npm ci'
-
       - name: 'Set virtual display if Ubuntu'
         if: 'runner.os == ''Linux'''
         run: 'Xvfb :99 &'
@@ -60,7 +58,16 @@ jobs:
     runs-on: 'ubuntu-26.04'
     steps:
       - name: 'Mask any potential PII'
-        run: "echo \"::add-mask::${{ secrets.PHONE_NUMBER }}\"\necho \"::add-mask::${{ secrets.APPLE_ID }}\""
+        env:
+          PHONE_NUMBER: ${{ secrets.PHONE_NUMBER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+        run: |
+          if [ -n "$PHONE_NUMBER" ]; then
+            echo "::add-mask::$PHONE_NUMBER"
+          fi
+          if [ -n "$APPLE_ID" ]; then
+            echo "::add-mask::$APPLE_ID"
+          fi
       - name: 'Checkout the current branch'
         uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         with:
@@ -107,7 +114,16 @@ jobs:
     runs-on: 'ubuntu-26.04'
     steps:
       - name: 'Mask any potential PII'
-        run: "echo \"::add-mask::${{ secrets.PHONE_NUMBER }}\"\necho \"::add-mask::${{ secrets.APPLE_ID }}\""
+        env:
+          PHONE_NUMBER: ${{ secrets.PHONE_NUMBER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+        run: |
+          if [ -n "$PHONE_NUMBER" ]; then
+            echo "::add-mask::$PHONE_NUMBER"
+          fi
+          if [ -n "$APPLE_ID" ]; then
+            echo "::add-mask::$APPLE_ID"
+          fi
       - name: 'Checkout the current branch'
         uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         with:
@@ -133,7 +149,16 @@ jobs:
     runs-on: 'ubuntu-26.04'
     steps:
       - name: 'Mask any potential PII'
-        run: "echo \"::add-mask::${{ secrets.PHONE_NUMBER }}\"\necho \"::add-mask::${{ secrets.APPLE_ID }}\""
+        env:
+          PHONE_NUMBER: ${{ secrets.PHONE_NUMBER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+        run: |
+          if [ -n "$PHONE_NUMBER" ]; then
+            echo "::add-mask::$PHONE_NUMBER"
+          fi
+          if [ -n "$APPLE_ID" ]; then
+            echo "::add-mask::$APPLE_ID"
+          fi
       - name: 'Checkout the current branch'
         uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         with:
