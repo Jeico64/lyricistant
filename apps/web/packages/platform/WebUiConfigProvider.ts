@@ -1,4 +1,3 @@
-
 import { provideUiConfig as provideBaseUiConfig } from '@lyricistant/core-dom-platform/platform/UiConfigProvider';
 import { UiConfigProvider } from '@lyricistant/common-platform/ui/UiConfigProviders';
 
