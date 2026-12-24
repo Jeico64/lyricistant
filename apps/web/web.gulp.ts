@@ -34,7 +34,7 @@ const createWebpackConfig = async (mode: Mode) => {
   return merge<Configuration>(
     {
       mode: webpackMode,
-            entry: {
+      entry: {
         renderer: './apps/web/main/index.ts',
         ...(mode === 'test'
           ? {
