@@ -34,15 +34,15 @@ const createWebpackConfig = async (mode: Mode) => {
   return merge<Configuration>(
     {
       mode: webpackMode,
-      entry: {
-  renderer: './apps/web/main/index.ts',
-  ...(mode === 'test'
-    ? {
-        indexedDbStorageTest:
-          './apps/web/test/ui/indexeddb-storage-test-entry.ts',
-      }
-    : {}),
-},
+            entry: {
+        renderer: './apps/web/main/index.ts',
+        ...(mode === 'test'
+          ? {
+              indexedDbStorageTest:
+                './apps/web/test/ui/indexeddb-storage-test-entry.ts',
+            }
+          : {}),
+      },
       output: {
         path: getOutputDirectory(mode),
       },
