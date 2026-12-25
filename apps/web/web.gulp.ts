@@ -60,11 +60,33 @@ const copyResources = (mode: Mode) => {
       path.resolve('packages/renderer/main/index.html'),
       path.resolve(outputDirectory, 'index.html'),
     );
-    const staticResources = path.resolve('apps/web/staticResources');
+        const staticResources = path.resolve('apps/web/staticResources');
     for (const file of await fs.readdir(staticResources)) {
       await fs.copyFile(
         path.resolve(staticResources, file),
         path.resolve(outputDirectory, file),
+      );
+    }
+
+    const appIcons = [
+      {
+        source: path.resolve(
+          'apps/electron/distResources/512x512.png',
+        ),
+        destination: 'icon-512.png',
+      },
+      {
+        source: path.resolve(
+          'apps/electron/distResources/1024x1024.png',
+        ),
+        destination: 'icon-256.png',
+      },
+    ];
+
+    for (const icon of appIcons) {
+      await fs.copyFile(
+        icon.source,
+        path.resolve(outputDirectory, icon.destination),
       );
     }
   };
