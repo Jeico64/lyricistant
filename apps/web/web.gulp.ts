@@ -67,6 +67,24 @@ const copyResources = (mode: Mode) => {
         path.resolve(outputDirectory, file),
       );
     }
+
+    const appIcons = [
+      {
+        source: path.resolve('apps/electron/distResources/512x512.png'),
+        destination: 'icon-512.png',
+      },
+      {
+        source: path.resolve('apps/electron/distResources/1024x1024.png'),
+        destination: 'icon-1024.png',
+      },
+    ];
+
+    for (const icon of appIcons) {
+      await fs.copyFile(
+        icon.source,
+        path.resolve(outputDirectory, icon.destination),
+      );
+    }
   };
   curried.displayName = `copy${capitalCase(mode)}WebHtmlFile`;
   return curried;
