@@ -1,4 +1,4 @@
-/* global self */
+/* global self, console */
 
 self.addEventListener('install', (event) => {
   console.info('[PWA] Service Worker instalado.');
